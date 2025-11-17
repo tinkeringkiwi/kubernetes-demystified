@@ -1,0 +1,13 @@
+# Ignore VCS and OS files
+.git
+.gitignore
+.DS_Store
+
+# Node/other common folders (harmless if absent)
+node_modules/
+dist/
+build/
+
+# Docker context noise
+*.log
+*.tmp

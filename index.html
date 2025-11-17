@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kubernetes Demystified | Demo</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+      Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5; display: grid; place-items: center; min-height: 100vh;
+      background: radial-gradient(1000px 500px at 10% 10%, #3b82f6 0%, transparent 70%) no-repeat,
+                  radial-gradient(600px 400px at 90% 90%, #22d3ee 0%, transparent 70%) no-repeat,
+                  var(--bg, #0b1020);
+      color: #e5e7eb;
+    }
+    .card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px; padding: 32px; max-width: 720px; backdrop-filter: blur(6px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    h1 { margin: 0 0 8px; font-size: 32px; }
+    p  { margin: 8px 0; font-size: 16px; }
+    code { background: rgba(0,0,0,0.3); padding: 2px 6px; border-radius: 4px; }
+    .muted { color: #9ca3af; }
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; background: #1f2937; color: #93c5fd; border: 1px solid #334155; }
+    .stack { display: grid; gap: 8px; }
+  </style>
+</head>
+<body>
+  <main class="card stack">
+    <span class="pill">Nginx • Static site • Kubernetes</span>
+    <h1>It works! 🚀</h1>
+    <p>You're looking at <strong>kubernetes-demystified</strong> served by Nginx.</p>
+    <p class="muted">Container path: <code>/usr/share/nginx/html/index.html</code></p>
+
+    <section class="stack">
+      <h3>What next?</h3>
+      <ul>
+        <li>Build the container image with Docker or your cluster's image builder.</li>
+        <li>Deploy the <code>Deployment</code> in <code>01-deployment.yaml</code>.</li>
+        <li>Expose it with a <code>Service</code> (ClusterIP/NodePort/LoadBalancer) or use <code>port-forward</code>.</li>
+      </ul>
+    </section>
+
+    <p class="muted">Tip: Try a readiness probe on <code>/</code> over port <code>80</code>.</p>
+  </main>
+</body>
+</html>

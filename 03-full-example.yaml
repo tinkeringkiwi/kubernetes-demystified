@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-full
+  labels:
+    app: nginx-full
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx-full
+  template:
+    metadata:
+      labels:
+        app: nginx-full
+    spec:
+  # Prefer to co-locate replicas on the same node so a single-node RWO volume works.
+      affinity:
+        podAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchLabels:
+                    app: nginx-full
+                topologyKey: kubernetes.io/hostname
+      containers:
+        - name: nginx
+          image: nginx:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 80
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          volumeMounts:
+            - name: web-root
+              mountPath: /usr/share/nginx/html
+      volumes:
+        - name: web-root
+          persistentVolumeClaim:
+            claimName: nginx-web-root
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-full
+  labels:
+    app: nginx-full
+spec:
+  type: ClusterIP
+  selector:
+    app: nginx-full
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: nginx-web-root
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
